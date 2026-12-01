@@ -15,7 +15,7 @@
 <style>
 /* VOICE: the show's own late-night broadcast look, short and direct
    IDEA: a station page: tune in, get the receiver, start talking
-   PICTURE: three phone screens of a sample conversation
+   PICTURE: the Scanning Messenger icon, no UI mockups
    COLOUR and TYPE: #100c17 night, cream ink, Scanning pink; Barlow Condensed Black Italic, Space Grotesk, Space Mono
    LAYOUT: hero, three steps with buttons, screens, what it does, footer */
 :root{--bg:#100c17;--bg2:#17111f;--line:#352c42;--line2:#4a3f5a;--ink:#f3eee6;--dim:#aaa0b6;--mute:#6f6580;--pink:#ec6fa4;
@@ -32,15 +32,11 @@ header{display:flex;align-items:center;gap:14px;padding:22px 0;border-bottom:1px
 .mark span:not(.disp){font:700 15px var(--mono);letter-spacing:.3em;margin-right:-.3em;margin-top:4px}
 .hsp{flex:1}
 .out{border:1px solid var(--line2);color:var(--ink);text-decoration:none;padding:9px 14px;font:600 14px var(--body);display:inline-flex;gap:8px;align-items:center}
-.hero{padding:clamp(40px,7vw,90px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:40px;align-items:center}
 .hero h1{margin:0;font-size:clamp(64px,13vw,132px)}
 .comma{color:var(--pink)}
 .lede{color:var(--dim);font-size:19px;max-width:520px;margin:22px 0 0}
 .tag{font:400 11px var(--mono);letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-top:18px}
-.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
-.phones figure{margin:0;flex:0 0 min(70%,210px);scroll-snap-align:center}
-.phones img{width:100%;height:auto;aspect-ratio:3/4.4;object-fit:cover;object-position:top;display:block;border:1px solid var(--line2);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.phones figcaption{font:400 11px var(--mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-top:10px;text-align:center}
 .sect{display:flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.3em;color:var(--pink);text-transform:uppercase;margin:0 0 18px}
 .sect::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 section{padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--line)}
@@ -61,7 +57,8 @@ section{padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--line)}
 .note b{color:var(--ink)}
 footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);font:400 12px/1.8 var(--mono);letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer a{color:var(--dim)}
-@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.steps,.feat{grid-template-columns:minmax(0,1fr)}}
+.appicon{width:min(100%,180px);height:auto;justify-self:center;align-self:center;border-radius:22%;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (max-width:820px){.appicon{width:120px;justify-self:start}.hero{grid-template-columns:minmax(0,1fr)}.steps,.feat{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.mark .disp{font-size:30px}.out span{display:none}}
 </style>
 </head>
@@ -79,11 +76,7 @@ footer a{color:var(--dim)}
       <p class="lede">A listener-made messenger for the Scanning community. One public channel, private messages only the two of you can read, and no accounts.</p>
       <div class="tag">✳ Unofficial — made by a listener</div>
     </div>
-    <div class="phones" aria-label="Screens from a sample conversation">
-      <figure><img src="shot1.jpg" alt="Public channel with listeners chatting and a reply" width="780" height="1688"><figcaption>Public channel</figcaption></figure>
-      <figure><img src="shot2.jpg" alt="An end-to-end encrypted private conversation" width="780" height="1688" loading="lazy"><figcaption>Private messages</figcaption></figure>
-      <figure><img src="shot3.jpg" alt="Picking a handle and name color" width="780" height="1688" loading="lazy"><figcaption>Your handle</figcaption></figure>
-    </div>
+    <img class="appicon" src="icon.png" alt="Scanning Messenger icon" width="180" height="180">
   </div>
 
   <section id="get">
