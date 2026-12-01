@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100c17">
+<title>Scanning Messenger</title>
+<meta property="og:title" content="Scanning Messenger">
+<meta property="og:description" content="A listener-made messenger for the Scanning community. Public channel, private messages, no accounts.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the show's own late-night broadcast look, short and direct
+   IDEA: a station page: tune in, get the receiver, start talking
+   PICTURE: three phone screens of a sample conversation
+   COLOUR and TYPE: #100c17 night, cream ink, Scanning pink; Barlow Condensed Black Italic, Space Grotesk, Space Mono
+   LAYOUT: hero, three steps with buttons, screens, what it does, footer */
+:root{--bg:#100c17;--bg2:#17111f;--line:#352c42;--line2:#4a3f5a;--ink:#f3eee6;--dim:#aaa0b6;--mute:#6f6580;--pink:#ec6fa4;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Space Grotesk",-apple-system,system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(120% 60% at 50% 100%,rgba(140,60,140,.35),transparent 70%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+header{display:flex;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mark{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.disp{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+.mark .disp{font-size:38px}
+.mark span:not(.disp){font:700 11px var(--mono);letter-spacing:.42em;margin-right:-.42em;margin-top:4px}
+.hsp{flex:1}
+.out{border:1px solid var(--line2);color:var(--ink);text-decoration:none;padding:9px 14px;font:600 14px var(--body);display:inline-flex;gap:8px;align-items:center}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{margin:0;font-size:clamp(64px,13vw,132px)}
+.comma{color:var(--pink)}
+.lede{color:var(--dim);font-size:19px;max-width:520px;margin:22px 0 0}
+.tag{font:400 11px var(--mono);letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-top:18px}
+.phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.phones figure{margin:0;flex:0 0 min(72%,260px);scroll-snap-align:center}
+.phones img{width:100%;display:block;border:1px solid var(--line2);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.phones figcaption{font:400 11px var(--mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-top:10px;text-align:center}
+.sect{display:flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.3em;color:var(--pink);text-transform:uppercase;margin:0 0 18px}
+.sect::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+section{padding:clamp(28px,5vw,56px) 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{background:rgba(23,17,31,.92);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
+.step .n{font:italic 900 46px var(--disp);color:var(--pink);line-height:1}
+.step h3{margin:0;font:700 20px var(--body)}
+.step p{margin:0;color:var(--dim);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;background:var(--pink);color:#1a0c14;text-decoration:none;font:700 16px var(--body);border:0;margin-top:auto}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line2)}
+.btn:focus-visible,.out:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.alt{font-size:14px;color:var(--dim);text-align:center}
+.alt a{color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px}
+.feat h3{margin:0 0 4px;font:700 17px var(--body)}
+.feat p{margin:0;color:var(--dim);font-size:15px}
+.note{background:rgba(23,17,31,.92);border:1px solid var(--line);border-left:3px solid var(--pink);padding:16px 18px;color:var(--dim);font-size:15px}
+.note b{color:var(--ink)}
+footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);font:400 12px/1.8 var(--mono);letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:var(--dim)}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.steps,.feat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.mark .disp{font-size:30px}.out span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><span class="disp">Scanning</span><span>Messenger</span></div>
+    <div class="hsp"></div>
+    <a class="out" href="https://scanningpodcast.com/support"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ec6fa4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Support the show</span> ↗</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 class="disp">Tune in<span class="comma">,</span><br>talk back</h1>
+      <p class="lede">A listener-made messenger for the Scanning community. One public channel, private messages only the two of you can read, and no accounts.</p>
+      <div class="tag">✳ Unofficial — made by a listener</div>
+    </div>
+    <div class="phones" aria-label="Screens from a sample conversation">
+      <figure><img src="shot1.jpg" alt="Public channel with listeners chatting and a reply" width="780" height="1688"><figcaption>Public channel</figcaption></figure>
+      <figure><img src="shot2.jpg" alt="An end-to-end encrypted private conversation" width="780" height="1688" loading="lazy"><figcaption>Private messages</figcaption></figure>
+      <figure><img src="shot3.jpg" alt="Picking a handle and name color" width="780" height="1688" loading="lazy"><figcaption>Your handle</figcaption></figure>
+    </div>
+  </div>
+
+  <section id="get">
+    <div class="sect">Get it on iPhone or iPad</div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Get HTMLBoard</h3>
+        <p>Free on the App Store. It keeps HTML files like this messenger on your iPhone and iPad.</p>
+        <a class="btn" href="https://apps.apple.com/app/htmlboard/id6828721543">Get HTMLBoard ↗</a>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Download Scanning Messenger</h3>
+        <p>One file, about 750 KB.</p>
+        <a class="btn" href="scanning-messenger.html" download="scanning-messenger.html">Download</a>
+        <p class="alt">Or <a href="scanning-messenger.html">open it in your browser</a> and tap Save file.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Open it in HTMLBoard</h3>
+        <p>Tap the downloaded file, then Share → HTMLBoard. In HTMLBoard, turn on Internet access for it. Pick a handle and save your 12 recovery words somewhere safe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sect">What it does</div>
+    <div class="feat">
+      <div><h3>Public channel</h3><p>One room for listeners. Reply to any message, tap a name to message that person.</p></div>
+      <div><h3>Private messages</h3><p>End-to-end encrypted. Only you and the other person can read them.</p></div>
+      <div><h3>No accounts</h3><p>No email, no sign-up. Your handle lives on your device, restored anywhere with 12 words.</p></div>
+      <div><h3>Kept clean</h3><p>Language filter on every message. Mods can hide posts and ban trolls.</p></div>
+      <div><h3>Phone to phone</h3><p>Messages travel directly between listeners, with public relays as backup.</p></div>
+      <div><h3>Your call</h3><p>Delete your own messages anytime, or erase everything with one self-destruct.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="note"><b>On a computer?</b> Download the file and open it in Chrome, Firefox or Edge. On a Mac, if it asks to find devices on your local network, choose Allow for faster delivery.</div>
+  </section>
+
+  <footer>
+    <span>✳ Scanning Messenger — unofficial, made by a listener</span>
+    <a href="https://scanningpodcast.com">scanningpodcast.com ↗</a>
+    <a href="https://apps.apple.com/app/htmlboard/id6828721543">HTMLBoard on the App Store ↗</a>
+  </footer>
+</div>
+</body>
+</html>
