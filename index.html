@@ -20,7 +20,7 @@ html,body{margin:0;background:#100c17;color:#efe8f7;font-family:-apple-system,sy
 <div id="app"></div>
 <script>
 window.SM_CONFIG = {
- "appVersion": "1.0.3",
+ "appVersion": "1.0.4",
  "owners": [
   "a533755761730ce02454c049df6738f86fa949816a93f0f011bf3fb0f78ae4f9",
   "badb23245627e2c0a286cb16e2abcf9d9d6ee29096d686ff114b438ecad61f29"
@@ -2642,8 +2642,14 @@ async function saveFile() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
 }
-const saveCard = () => FROM_WEB ? `<div class="banner" style="margin:0;flex-wrap:wrap"><span class="k">✳ SAVE</span><span style="flex:1;min-width:180px">Keep it in HTMLBoard.</span>
-  <span style="display:flex;gap:8px;width:100%"><button class="btn" style="flex:1;padding:9px" data-a="save-file">Save file</button><a class="btn ghost" style="flex:1;padding:9px;text-decoration:none" href="${HTMLBOARD_URL}" target="_blank" rel="noopener">Get HTMLBoard ↗</a></span></div>` : '';
+const saveCard = () => FROM_WEB ? `<div class="sect">Keep it on your iPhone</div>
+      <div class="card" style="font-size:14px">
+        <p style="margin:0 0 10px"><b>1.</b> Download this file.</p>
+        <button class="btn ghost" data-a="save-file" style="margin:0 0 16px;width:100%">Download file</button>
+        <p style="margin:0 0 10px"><b>2.</b> Get HTMLBoard, free on the App Store.</p>
+        <a class="btn ghost" style="margin:0 0 16px;width:100%;text-decoration:none" href="${HTMLBOARD_URL}" target="_blank" rel="noopener">HTMLBoard ↗</a>
+        <p style="margin:0"><b>3.</b> Open the downloaded file and share it to HTMLBoard.</p>
+      </div>` : '';
 
 /* ---------- QR ---------- */
 function qrSvg(text) { const q = L.qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 3, scalable: true }); }
@@ -2805,10 +2811,11 @@ function renderOnboard(step = 'welcome', extra = {}) {
   let body = '';
   if (step === 'welcome' || step === 'wiped' || step === 'wiped-remote') {
     body = dial + hero + (step !== 'welcome' ? `<div class="card" style="text-align:center">${step === 'wiped' ? 'Wiped.' : 'Wiped from another device.'}</div>` : '') + `
-      <p class="lede">Public channel. Private messages. No accounts.</p>${saveCard()}
+      <p class="lede">Public channel. Private messages. No accounts.</p>
       <button class="btn" data-a="go-create">Create my handle</button>
       <button class="btn ghost" data-a="go-link">Link from another device</button>
       <button class="btn ghost" data-a="go-restore">Restore with 12 words</button>
+      ${saveCard()}
       <p class="fine" style="margin-top:14px">✳ Unofficial — made by a listener.</p>`;
   } else if (step === 'create') {
     body = dial + `<div class="sect">Pick a handle</div>
