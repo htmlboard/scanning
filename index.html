@@ -6,37 +6,26 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#100c17">
 <title>Scanning Messenger</title>
-<meta property="og:title" content="Scanning Messenger">
-<meta property="og:description" content="A listener-made messenger for the Scanning community. Public channel, private messages, no accounts.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#100c17;--line:#352c42;--line2:#4a3f5a;--ink:#f3eee6;--dim:#aaa0b6;--mute:#6f6580;--pink:#ec6fa4}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;min-height:100svh;background:var(--bg) radial-gradient(120% 60% at 50% 100%,rgba(140,60,140,.35),transparent 70%) fixed;color:var(--ink);font:17px/1.5 "Space Grotesk",-apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 22px;text-align:center}
-main{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.icon{width:132px;height:132px;border-radius:22%;box-shadow:0 20px 50px rgba(0,0,0,.5);margin-bottom:10px}
-h1{margin:0;font:italic 900 clamp(46px,14vw,64px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
-h1 span{display:block;color:var(--pink);font-size:.62em;margin-top:4px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;background:var(--pink);color:#1a0c14;text-decoration:none;font:700 19px "Space Grotesk",sans-serif}
-.or{color:var(--dim);font-size:15px;margin:10px 0 0}
-.btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font:600 16px "Space Grotesk",sans-serif}
-footer{margin-top:26px;font:400 11px/1.9 "Space Mono",ui-monospace,monospace;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-footer a{color:var(--dim)}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+body{margin:0;min-height:100svh;background:#100c17 radial-gradient(120% 60% at 50% 100%,rgba(140,60,140,.35),transparent 70%) fixed;color:#f3eee6;font:600 17px/1.4 -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 22px}
+main{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;max-width:300px}
+.icon{display:block;border-radius:22%;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.icon img{display:block;width:100%;height:100%;border-radius:22%}
+.big{width:160px;height:160px}
+.small{width:84px;height:84px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;background:#ec6fa4;color:#1a0c14;text-decoration:none;font-weight:700;font-size:18px}
+a:focus-visible{outline:2px solid #f3eee6;outline-offset:4px}
 </style>
 </head>
 <body>
 <main>
-  <img class="icon" src="icon.png" alt="" width="180" height="180">
-  <h1>Scanning<span>Messenger</span></h1>
-  <a class="btn" href="scanning-messenger.html">Open</a>
-  <p class="or">To keep it on your phone, get HTMLBoard.</p>
-  <a class="btn2" href="https://apps.apple.com/app/htmlboard/id6828721543">Get HTMLBoard ↗</a>
-  <footer>✳ Unofficial — made by a listener<br><a href="https://scanningpodcast.com/support">Support the show ↗</a></footer>
+  <a class="icon big" href="scanning-messenger.html" aria-label="Open Scanning Messenger"><img src="icon.png" alt="Scanning Messenger" width="180" height="180"></a>
+  <a class="btn" href="scanning-messenger.html" download="scanning-messenger.html">Download</a>
+  <a class="icon small" href="https://apps.apple.com/app/htmlboard/id6828721543" aria-label="Get HTMLBoard on the App Store"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/11/33/5e11332b-1b76-b96a-de46-d4453a92df65/AppIcon-0-1x_U007epad-0-1-0-85-220-0.png/512x512bb.jpg" alt="HTMLBoard" width="512" height="512"></a>
 </main>
 </body>
 </html>
