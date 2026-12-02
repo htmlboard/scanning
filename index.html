@@ -20,7 +20,7 @@ html,body{margin:0;background:#100c17;color:#efe8f7;font-family:-apple-system,sy
 <div id="app"></div>
 <script>
 window.SM_CONFIG = {
- "appVersion": "1.0.4",
+ "appVersion": "1.0.5",
  "owners": [
   "a533755761730ce02454c049df6738f86fa949816a93f0f011bf3fb0f78ae4f9",
   "badb23245627e2c0a286cb16e2abcf9d9d6ee29096d686ff114b438ecad61f29"
@@ -2141,11 +2141,12 @@ const DB = (() => {
     try {
       const r = indexedDB.open('scanning-messenger', 1);
       r.onupgradeneeded = () => { const d = r.result; ['events', 'dms', 'kv'].forEach(n => d.objectStoreNames.contains(n) || d.createObjectStore(n, { keyPath: 'id' })); };
-      r.onsuccess = () => res(r.result); r.onerror = () => res(null);
+      r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null);
+      setTimeout(() => res(null), 3000); // storage not answering: carry on without it
     } catch (e) { res(null); }
   }));
   const run = async (store, mode, fn) => { const d = await open(); if (!d) return null;
-    return new Promise(res => { const t = d.transaction(store, mode); const r = fn(t.objectStore(store)); t.oncomplete = () => res(r && r.result); t.onerror = () => res(null); }); };
+    return new Promise(res => { setTimeout(() => res(null), 4000); try { const t = d.transaction(store, mode); const r = fn(t.objectStore(store)); t.oncomplete = () => res(r && r.result); t.onerror = t.onabort = () => res(null); } catch (e) { res(null); } }); };
   return {
     all: s => run(s, 'readonly', st => st.getAll()),
     put: (s, v) => run(s, 'readwrite', st => st.put(v)),
@@ -2631,6 +2632,7 @@ function compressImage(file) {
 const IN_HOST = !!(window.webkit && window.webkit.messageHandlers);
 const FROM_WEB = /^https?:$/.test(location.protocol) && !IN_HOST;
 const HTMLBOARD_URL = 'https://apps.apple.com/app/htmlboard/id6828721543';
+const HTMLBOARD_ICON = 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/11/33/5e11332b-1b76-b96a-de46-d4453a92df65/AppIcon-0-1x_U007epad-0-1-0-85-220-0.png/128x128bb.jpg';
 async function saveFile() {
   let blob;
   try { const r = await fetch(location.href.split('#')[0], { cache: 'no-store' }); if (!r.ok) throw 0; blob = await r.blob(); }
@@ -2978,7 +2980,8 @@ function renderSettings() {
     <div class="sect">Your ID</div>
     <div class="card"><div class="mono">${npub}</div><button class="btn ghost" style="margin-top:8px" data-a="copy" data-v="${npub}">Copy ID</button></div>
     <div class="sect">Devices</div>
-    ${FROM_WEB ? `<button class="row" data-a="save-file"><div class="grow">Save to HTMLBoard<div class="sub">Download this file</div></div>›</button>` : ''}
+    ${FROM_WEB ? `<a class="row" style="text-decoration:none;color:inherit" href="${HTMLBOARD_URL}" target="_blank" rel="noopener"><img src="${HTMLBOARD_ICON}" alt="" width="40" height="40" style="border-radius:9px;flex:none" onerror="this.remove()"><div class="grow">HTMLBoard<div class="sub">Get it on the App Store</div></div>↗</a>
+    <button class="row" data-a="save-file"><div class="grow">Save to HTMLBoard<div class="sub">Download this file</div></div>›</button>` : ''}
     <button class="row" data-a="link-new"><div class="grow">Link new device<div class="sub">Show a code for your other device</div></div>›</button>
     ${S.words ? `<button class="row" data-a="show-words"><div class="grow">Recovery phrase<div class="sub">Restore your handle anywhere</div></div>›</button>` : ''}
     <div class="sect">Network</div>
@@ -3321,11 +3324,13 @@ try { localStorage.setItem('sm.bootOk', VERSION); } catch (e) {}
 <script>
 (function () {
   var C = window.SM_CONFIG, L = window.SMLib;
-  function idb() { return new Promise(function (res) { try { var r = indexedDB.open('scanning-messenger-shell', 1);
+  // Storage can stop answering on iOS (e.g. after the page was suspended). Never wait on it for more than 2 seconds.
+  function within(ms, p) { return Promise.race([p, new Promise(function (res) { setTimeout(function () { res(null); }, ms); })]); }
+  function idb() { return within(2000, new Promise(function (res) { try { var r = indexedDB.open('scanning-messenger-shell', 1);
     r.onupgradeneeded = function () { r.result.createObjectStore('kv', { keyPath: 'id' }); };
-    r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(null); }; } catch (e) { res(null); } }); }
-  function op(mode, fn) { return idb().then(function (d) { if (!d) return null; return new Promise(function (res) {
-    var t = d.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = function () { res(q && q.result); }; t.onerror = function () { res(null); }; }); }); }
+    r.onsuccess = function () { res(r.result); }; r.onerror = r.onblocked = function () { res(null); }; } catch (e) { res(null); } })); }
+  function op(mode, fn) { return idb().then(function (d) { if (!d) return null; return within(2000, new Promise(function (res) {
+    try { var t = d.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = function () { res(q && q.result); }; t.onerror = t.onabort = function () { res(null); }; } catch (e) { res(null); } })); }); }
   function cmp(a, b) { a = String(a).split('.').map(Number); b = String(b).split('.').map(Number);
     for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0) ? 1 : -1; } return 0; }
   function verify(code, sig) {
